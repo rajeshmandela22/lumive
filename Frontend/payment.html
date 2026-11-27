@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Checkout | LUMIVÉ</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<div class="announcement">COMPLIMENTARY SHIPPING ON ORDERS ABOVE ₹2,999</div>
+<header class="header"><a class="logo" href="index.html">LUMIVÉ</a><nav><a href="index.html">Home</a><a href="products.html">Shop</a><a href="cart/cart.html">Shopping Bag</a><a href="my-orders.html">My Orders</a></nav></header>
+<main class="checkout-page" style="max-width:1100px;margin:55px auto;padding:0 22px;">
+  <div class="checkout-heading"><span class="eyebrow">A SEAMLESS EXPERIENCE</span><h1>Complete Your Order</h1><p>Enter your delivery details and select a payment method.</p></div>
+  <p id="checkoutMessage" role="alert" aria-live="polite"></p>
+  <div class="checkout-layout" style="display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,1fr);gap:30px;align-items:start;">
+    <section class="payment-card" style="padding:28px;border:1px solid var(--line,#ddd);">
+      <form id="paymentForm">
+        <h2>Delivery information</h2>
+        <div class="form-group"><label for="fullName">Full name</label><input id="fullName" required maxlength="150" autocomplete="name"></div>
+        <div class="form-group"><label for="phone">Phone number</label><input id="phone" required type="tel" maxlength="30" autocomplete="tel"></div>
+        <div class="form-group"><label for="addressLine">Address</label><input id="addressLine" required maxlength="500" autocomplete="street-address"></div>
+        <div class="form-row"><div class="form-group"><label for="city">City</label><input id="city" required></div><div class="form-group"><label for="state">State</label><input id="state" required></div></div>
+        <div class="form-row"><div class="form-group"><label for="postalCode">Postal code</label><input id="postalCode" required maxlength="20"></div><div class="form-group"><label for="country">Country</label><input id="country" value="India" required></div></div>
+        <h2 style="margin-top:28px;">Payment method</h2>
+        <label class="payment-option selected"><input type="radio" name="paymentMethod" value="Cash on Delivery" checked> Cash on Delivery</label>
+        <label class="payment-option"><input type="radio" name="paymentMethod" value="UPI"> UPI (pending — gateway not connected)</label>
+        <label class="payment-option"><input type="radio" name="paymentMethod" value="Credit / Debit Card"> Credit / Debit Card (pending — gateway not connected)</label>
+        <p class="demo-payment-note">Online payments are not processed yet. Do not enter card or banking details. COD is the currently usable payment option.</p>
+        <button class="dark-button place-order-btn" type="submit" id="placeOrderButton">PLACE ORDER →</button>
+      </form>
+    </section>
+    <aside class="order-summary-card" style="padding:28px;border:1px solid var(--line,#ddd);"><span class="eyebrow">YOUR SELECTION</span><h2>Order Summary</h2>
+      <div id="checkoutItems" class="checkout-items"></div>
+      <div class="summary-line"><span>Subtotal</span><b id="subtotal">₹0</b></div>
+      <div class="summary-line"><span>Shipping</span><b id="shipping">₹0</b></div>
+      <div class="summary-line"><span>Total</span><b id="grandTotal">₹0</b></div>
+    </aside>
+  </div>
+</main>
+<script type="module" src="payment.js"></script>
+</body></html>

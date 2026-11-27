@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping Bag | LUMIVÉ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="announcement">COMPLIMENTARY SHIPPING ON ORDERS ABOVE ₹2,999</div>
+  <header class="header">
+    <a class="logo" href="../index.html">LUMIVÉ</a>
+    <nav><a href="../index.html">Home</a><a href="../products.html">Shop</a><a href="../my-orders.html">My Orders</a><a href="profile.html">My Account</a></nav>
+    <div class="header-icons"><a href="../register/login.html">Account</a><a href="cart.html">Bag <span id="cartCountBadge">0</span></a></div>
+  </header>
+  <main class="cart-page" style="max-width:1180px;margin:60px auto;padding:0 22px;">
+    <div class="section-heading"><span class="eyebrow">YOUR SELECTION</span><h1>Shopping Bag</h1><p>Review your items before checkout.</p></div>
+    <p id="cartMessage" role="status" aria-live="polite"></p>
+    <div id="emptyCartView" class="empty-cart-card" hidden style="text-align:center;padding:55px 20px;">
+      <h2>Your shopping bag is empty</h2><p>Discover something beautiful for your collection.</p><a class="dark-button" href="../products.html">EXPLORE COLLECTION →</a>
+    </div>
+    <div id="activeCartView" class="cart-layout" style="display:grid;grid-template-columns:minmax(0,2fr) minmax(260px,1fr);gap:35px;align-items:start;">
+      <section><div id="cartTableBody" class="cart-items-wrapper"></div>
+        <div style="display:flex;justify-content:space-between;gap:15px;margin-top:25px;flex-wrap:wrap;"><a class="continue-link" href="../products.html">← CONTINUE SHOPPING</a><button class="outline-button" type="button" onclick="clearBag()">CLEAR BAG</button></div>
+      </section>
+      <aside class="cart-summary" style="padding:25px;border:1px solid var(--line,#ddd);">
+        <h2>Order Summary</h2>
+        <div class="summary-line"><span>Subtotal</span><b id="summarySubtotal">₹0</b></div>
+        <div class="summary-line"><span>Shipping</span><b id="summaryShipping">₹99</b></div>
+        <div class="summary-line"><span>Total</span><b id="summaryTotal">₹0</b></div>
+        <p style="font-size:12px;color:#777;">Free shipping on orders of ₹2,999 or more.</p>
+        <a class="dark-button" href="../payment.html" style="display:block;text-align:center;width:100%;">PROCEED TO CHECKOUT →</a>
+      </aside>
+    </div>
+  </main>
+  <script type="module" src="cart.js"></script>
+</body>
+</html>

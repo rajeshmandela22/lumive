@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | LUMIVÉ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .contact-layout {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--white);
+            padding: 40px;
+            border: 1px solid var(--line);
+        }
+        .form-group { margin-bottom: 20px; }
+        .form-group label {
+            display: block; font-size: 11px; letter-spacing: 1.5px; margin-bottom: 8px; color: var(--dark); text-transform: uppercase;
+        }
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%; padding: 12px; border: 1px solid var(--line); background: transparent; font-family: inherit; font-size: 13px;
+        }
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+            outline: none; border-color: var(--brown);
+        }
+    </style>
+</head>
+<body>
+
+<div class="announcement">COMPLIMENTARY SHIPPING ON ORDERS ABOVE ₹2,999</div>
+
+<header class="header">
+    <a class="logo" href="../index.html">LUMIVÉ</a>
+    <nav>
+        <a href="../index.html">Home</a>
+        <a href="../products.html">Shop</a>
+        <a href="../products.html?category=Clothing">Clothing</a>
+        <a href="../products.html?category=Furniture">Living</a>
+        <a href="about.html">Our Story</a>
+    </nav>
+    <div class="header-icons">
+        <a href="../products.html">⌕</a>
+        <a href="#" id="wishlistIcon" title="Wishlist">♡</a>
+    <a href="../cart/cart.html" title="Shopping Bag">♧</a>
+    </div>
+</header>
+
+<main>
+    <section class="section">
+        <div class="section-heading">
+            <span class="eyebrow">WE ARE HERE FOR YOU</span>
+            <h2>Contact Us</h2>
+            <p>Reach out for styling advice, order queries, or just to say hello.</p>
+        </div>
+
+        <div class="contact-layout">
+            <form id="contactForm">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" required placeholder="Jane Doe">
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" required placeholder="jane@example.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="subject">Subject</label>
+                    <select id="subject" name="subject">
+                        <option>Order Inquiry</option>
+                        <option>Styling Advice</option>
+                        <option>Returns & Exchanges</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="5" required placeholder="How can we help you?"></textarea>
+                </div>
+
+                <button type="submit" class="dark-button" style="width: 100%;">SEND MESSAGE</button>
+            </form>
+            <p id="contactMessage" role="status" aria-live="polite"></p>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <div>
+        <a href="../index.html" class="footer-logo">LUMIVÉ.</a>
+        <p>Luxury is not about more.<br>It is about choosing beautifully.</p>
+    </div>
+    <div>
+        <h3>EXPLORE</h3>
+        <a href="../index.html">Home</a>
+        <a href="../products.html">Shop All</a>
+        <a href="about.html">Our Story</a>
+    </div>
+    <div>
+        <h3>CATEGORIES</h3>
+        <a href="../products.html?category=Clothing">Clothing</a>
+        <a href="../products.html?category=Bags">Bags</a>
+        <a href="../products.html?category=Shoes">Shoes</a>
+        <a href="../products.html?category=Furniture">Furniture</a>
+    </div>
+    <div>
+        <h3>CONTACT</h3>
+        <p>hello@lumive.com</p>
+        <p>Instagram · Pinterest</p>
+    </div>
+    <div class="copyright">© 2026 LUMIVÉ. ALL RIGHTS RESERVED.</div>
+</footer>
+
+<script type="module" src="contact.js"></script>
+</body>
+</html>

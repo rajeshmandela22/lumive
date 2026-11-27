@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders | LUMIVÉ</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="announcement">COMPLIMENTARY SHIPPING ON ORDERS ABOVE ₹2,999</div>
+    <header class="header"><a class="logo" href="index.html">LUMIVÉ</a>
+        <nav><a href="index.html">Home</a><a href="products.html">Shop</a><a href="payment.html">Checkout</a><a
+                class="active" href="my-orders.html">My Orders</a><a href="feedback/feedback.html">Feedback</a><a href="admin/admin.html">Admin</a></nav>
+        <div class="header-icons"><a href="products.html">⌕</a></div>
+    </header>
+    <main class="orders-page">
+        <div class="orders-heading">
+            <div><span class="eyebrow">YOUR LUMIVÉ JOURNEY</span>
+                <h1>My Orders</h1>
+                <p>All your purchases, together in one place.</p>
+            </div><a class="outline-button" href="products.html">CONTINUE SHOPPING →</a>
+        </div>
+        <div id="orderNotice" class="order-notice" hidden>✓ Your order has been placed successfully. Thank you for
+            shopping with LUMIVÉ.</div>
+        <div class="orders-toolbar">
+            <h2>Order history</h2><span id="orderCount">0 orders</span>
+        </div>
+        <div id="ordersList"></div>
+    </main>
+    <footer class="footer">
+        <div><a href="index.html" class="footer-logo">LUMIVÉ.</a>
+            <p>Luxury is not about more.<br>It is about choosing beautifully.</p>
+        </div>
+        <div>
+            <h3>EXPLORE</h3><a href="index.html">Home</a><a href="products.html">Shop All</a><a href="my-orders.html">My
+                Orders</a>
+        </div>
+        <div>
+            <h3>HELP</h3><a href="products.html">Continue Shopping</a><a href="payment.html">Checkout</a>
+        </div>
+        <div>
+            <h3>CONTACT</h3>
+            <p>hello@lumive.com</p>
+            <p>Instagram · Pinterest</p>
+        </div>
+        <div class="copyright">© 2026 LUMIVÉ. ALL RIGHTS RESERVED.</div>
+    </footer>
+    <script type="module" src="orders.js"></script>
+</body>
+
+</html>

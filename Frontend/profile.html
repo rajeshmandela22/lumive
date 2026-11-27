@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | LUMIVÉ</title>
+
+    <link rel="stylesheet" href="register/css/style.css">
+
+    <style>
+        .profile-container {
+            max-width: 550px;
+            margin: 70px auto;
+            padding: 35px;
+            background: #fffdf9;
+            border: 1px solid #e5dcd1;
+            text-align: center;
+        }
+
+        .profile-container h1 {
+            color: #29231f;
+            margin-bottom: 10px;
+        }
+
+        .profile-details {
+            margin: 30px 0;
+            text-align: left;
+        }
+
+        .profile-details p {
+            padding: 14px;
+            border-bottom: 1px solid #e5dcd1;
+            color: #29231f;
+        }
+
+        .profile-details strong {
+            display: inline-block;
+            width: 90px;
+        }
+
+        .profile-container a {
+            color: #9a8069;
+        }
+
+        #profileMessage {
+            color: #9a8069;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="profile-container">
+        <h1 class="logo">LUMIVÉ</h1>
+        <h2>My Profile</h2>
+        <p>Welcome to your account.</p>
+
+        <div class="profile-details">
+            <p><strong>Name:</strong> <span id="profileName">Loading...</span></p>
+            <p><strong>Email:</strong> <span id="profileEmail">Loading...</span></p>
+        </div>
+
+        <p id="profileMessage" role="alert"></p>
+
+        <a href="index.html">Continue Shopping</a>
+    </main>
+
+    <script type="module">
+        import { auth } from "./register/js/firebase-config.js";
+        import {
+            onAuthStateChanged
+        } from "https://www.gstatic.com/firebasejs/13.3.0/firebase-auth.js";
+
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                document.getElementById("profileName").textContent =
+                    user.displayName || "Not provided";
+
+                document.getElementById("profileEmail").textContent =
+                    user.email || "Not available";
+            } else {
+                window.location.replace("register/login.html");
+            }
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop All | LUMIVÉ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="announcement">COMPLIMENTARY SHIPPING ON ORDERS ABOVE ₹2,999</div>
+
+<header class="header">
+    <a class="logo" href="index.html">LUMIVÉ</a>
+    <nav>
+        <a href="index.html">Home</a>
+        <a class="active" href="products.html">Shop</a>
+        <a href="products.html?category=Clothing">Clothing</a>
+        <a href="products.html?category=Furniture">Living</a>
+        <a href="index.html#story">Our Story</a>
+        <a href="my-orders.html">My Orders</a>
+    <a href="feedback/feedback.html">Feedback</a><a href="admin/admin.html">Admin</a></nav>
+    <div class="header-icons">
+        <a href="#productSearch">⌕</a>
+        <a href="wishlist.html">♡</a>
+        <a href="cart/cart.html">♧</a>
+    </div>
+</header>
+
+<section class="shop-banner">
+    <div>
+        <span class="eyebrow">THE LUMIVÉ COLLECTION</span>
+        <h1>Our Collection</h1>
+        <p>Fashion. Living. Lifestyle.</p>
+        <span class="breadcrumb"><a href="index.html">Home</a> &nbsp; › &nbsp; Shop</span>
+    </div>
+</section>
+
+<main class="shop-layout">
+
+    <aside class="filters">
+        <div class="filter-heading">
+            <h2>Filters</h2>
+            <button onclick="clearFilters()">Clear All</button>
+        </div>
+
+        <div class="filter-group">
+            <h3>CATEGORIES</h3>
+            <label><input type="radio" name="category" value="All" checked> All Products</label>
+            <label><input type="radio" name="category" value="Clothing"> Clothing</label>
+            <label><input type="radio" name="category" value="Bags"> Bags</label>
+            <label><input type="radio" name="category" value="Shoes"> Shoes</label>
+            <label><input type="radio" name="category" value="Furniture"> Furniture</label>
+            <label><input type="radio" name="category" value="Home Decor"> Home Decor</label>
+            <label><input type="radio" name="category" value="Accessories"> Accessories</label>
+            <label><input type="radio" name="category" value="Beauty & Skincare"> Beauty & Skincare</label>
+            <label><input type="radio" name="category" value="Watches"> Watches</label>
+        </div>
+
+        <div class="filter-group">
+            <h3>PRICE RANGE</h3>
+            <label><input type="radio" name="price" value="all" checked> All Prices</label>
+            <label><input type="radio" name="price" value="under2000"> Under ₹2,000</label>
+            <label><input type="radio" name="price" value="2000to5000"> ₹2,000 – ₹5,000</label>
+            <label><input type="radio" name="price" value="5000to10000"> ₹5,000 – ₹10,000</label>
+            <label><input type="radio" name="price" value="above10000"> Above ₹10,000</label>
+        </div>
+
+        <div class="filter-group">
+            <h3>AVAILABILITY</h3>
+            <label><input type="checkbox" id="inStock"> In Stock Only</label>
+        </div>
+    </aside>
+
+    <section class="shop-products">
+        <div class="shop-title-row">
+            <div>
+                <span class="eyebrow">EXPLORE OUR WORLD</span>
+                <h2>All Collections</h2>
+                <p id="productCount">24 curated products</p>
+            </div>
+            <select id="sortProducts" aria-label="Sort products">
+                <option value="featured">Sort: Featured</option>
+                <option value="low">Price: Low to High</option>
+                <option value="high">Price: High to Low</option>
+                <option value="name">Name: A to Z</option>
+            </select>
+        </div>
+
+        <div class="search-box">
+            <input type="search" id="productSearch" placeholder="Search products...">
+            <span>⌕</span>
+        </div>
+
+        <div class="active-filter" id="activeFilter"></div>
+        <div class="product-grid shop-grid" id="productGrid"></div>
+        <p class="no-products" id="noProducts" hidden>No products found. Try another search.</p>
+    </section>
+</main>
+
+<!-- PRODUCT DETAILS -->
+<div class="product-modal" id="productModal">
+    <div class="modal-content">
+        <button class="modal-close" onclick="closeProduct()">×</button>
+        <div class="modal-layout">
+            <img id="modalImage" src="" alt="Product">
+            <div class="modal-info">
+                <span class="eyebrow">LUMIVÉ EXCLUSIVE</span>
+                <h2 id="modalName"></h2>
+                <p id="modalCategory" class="modal-category"></p>
+                <h3 id="modalPrice"></h3>
+                <p id="modalDescription"></p>
+                <div class="size-section" id="sizeSection">
+                    <h4>SELECT SIZE</h4>
+                    <div class="size-options" id="sizeOptions"></div>
+                </div>
+                <button class="dark-button modal-add-btn" onclick="addSelectedProduct()">ADD TO BAG</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- SHOPPING BAG -->
+<div class="cart-panel" id="cartPanel">
+    <div class="cart-head">
+        <h2>Shopping Bag</h2>
+        <button onclick="closeCart()">×</button>
+    </div>
+    <div id="cartItems"></div>
+    <div class="cart-total" id="cartTotal">Total: ₹0</div>
+    <p class="demo-note">Shopping bag demonstration only.</p>
+</div>
+
+<script type="module" src="script.js"></script>
+</body>
+</html>

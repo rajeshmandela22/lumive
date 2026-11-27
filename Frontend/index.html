@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUMIVÉ | Luxury Shopping</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="announcement">
+        COMPLIMENTARY SHIPPING ON ORDERS ABOVE ₹2,999
+    </div>
+
+    <header class="header">
+        <a class="logo" href="index.html">LUMIVÉ</a>
+
+        <nav>
+            <a class="active" href="index.html">Home</a>
+            <a href="products.html">Shop</a>
+            <a href="products.html?category=Clothing">Clothing</a>
+            <a href="products.html?category=Furniture">Living</a>
+            <a href="#story">Our Story</a>
+            <a href="my-orders.html">My Orders</a>
+            <a href="feedback/feedback.html">Feedback</a>
+            <a href="admin/admin.html">Admin</a>
+        </nav>
+
+        <div class="header-icons">
+
+            <!-- Search -->
+            <a href="products.html" aria-label="Search products" title="Search">
+                ⌕
+            </a>
+
+            <!-- Wishlist -->
+            <a href="wishlist.html" aria-label="Wishlist" title="Wishlist">
+                ♡
+            </a>
+
+            <!-- Cart -->
+<a href="cart/cart.html"
+   aria-label="Shopping cart"
+   title="Cart">
+
+    <svg xmlns="http://www.w3.org/2000/svg"
+         width="25"
+         height="25"
+         viewBox="0 0 24 24"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="1.8"
+         stroke-linecap="round"
+         stroke-linejoin="round">
+
+        <circle cx="9" cy="21" r="1"></circle>
+        <circle cx="19" cy="21" r="1"></circle>
+        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+
+    </svg>
+
+</a>
+
+            <!-- User Account / Login / Profile -->
+            <a href="register/login.html"
+               class="account-icon"
+               id="accountIcon"
+               aria-label="Login or Register"
+               title="Login or Register">
+
+                <svg xmlns="http://www.w3.org/2000/svg"
+                     width="23"
+                     height="23"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.7"
+                     stroke-linecap="round"
+                     stroke-linejoin="round">
+
+                    <circle cx="12" cy="8" r="4"></circle>
+
+                    <path d="M5 21v-2a7 7 0 0 1 14 0v2"></path>
+
+                </svg>
+            </a>
+
+        </div>
+    </header>
+
+    <main>
+
+        <!-- HERO SECTION -->
+        <section class="hero">
+            <div class="hero-content">
+                <span class="eyebrow">THE ART OF EVERYDAY LUXURY</span>
+
+                <h1>Live Beautifully.<br>Choose Elegance.</h1>
+
+                <p>Discover timeless fashion, beautiful interiors and everyday essentials.</p>
+
+                <a href="products.html" class="dark-button">
+                    EXPLORE COLLECTION →
+                </a>
+            </div>
+
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1200&q=85"
+                     alt="Luxury fashion">
+            </div>
+        </section>
+
+        <!-- CATEGORIES -->
+        <section class="section">
+            <div class="section-heading">
+                <span class="eyebrow">DISCOVER YOUR STYLE</span>
+                <h2>Shop by Category</h2>
+                <p>Beautiful things for every part of your life.</p>
+            </div>
+
+            <div class="category-grid">
+
+                <a class="category-card" href="products.html?category=Clothing">
+                    <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=600&q=80"
+                         alt="Clothing">
+                    <span>Clothing <b>→</b></span>
+                </a>
+
+                <a class="category-card" href="products.html?category=Bags">
+                    <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=600&q=80"
+                         alt="Bags">
+                    <span>Bags <b>→</b></span>
+                </a>
+
+                <a class="category-card" href="products.html?category=Shoes">
+                    <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=600&q=80"
+                         alt="Shoes">
+                    <span>Shoes <b>→</b></span>
+                </a>
+
+                <a class="category-card" href="products.html?category=Furniture">
+                    <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=600&q=80"
+                         alt="Furniture">
+                    <span>Furniture <b>→</b></span>
+                </a>
+
+                <a class="category-card" href="products.html?category=Home%20Decor">
+                    <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=600&q=80"
+                         alt="Home Decor">
+                    <span>Home Decor <b>→</b></span>
+                </a>
+
+                <a class="category-card" href="products.html?category=Accessories">
+                    <img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=600&q=80"
+                         alt="Accessories">
+                    <span>Accessories <b>→</b></span>
+                </a>
+
+                <a class="category-card" href="products.html?category=Beauty%20%26%20Skincare">
+                    <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=600&q=80"
+                         alt="Beauty and skincare">
+                    <span>Beauty & Skincare <b>→</b></span>
+                </a>
+
+                <a class="category-card" href="products.html?category=Watches">
+                    <img src="https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=600&q=80"
+                         alt="Watches">
+                    <span>Watches <b>→</b></span>
+                </a>
+
+            </div>
+        </section>
+
+        <!-- FEATURED PRODUCTS -->
+        <section class="section featured-section">
+            <div class="section-heading">
+                <span class="eyebrow">HANDPICKED FOR YOU</span>
+                <h2>Curated Elegance</h2>
+                <p>Timeless pieces. Effortless style.</p>
+            </div>
+
+            <div class="product-grid" id="featuredProducts"></div>
+
+            <div class="center-button">
+                <a href="products.html" class="outline-button">
+                    VIEW ALL PRODUCTS →
+                </a>
+            </div>
+        </section>
+
+        <!-- EDITORIAL -->
+        <section class="editorial">
+            <div class="editorial-image">
+                <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1200&q=85"
+                     alt="Luxury interior">
+            </div>
+
+            <div class="editorial-content">
+                <span class="eyebrow">THE LUMIVÉ LIFESTYLE</span>
+                <h2>Beauty in every little detail.</h2>
+
+                <p>From what you wear to the space you live in, discover timeless design and thoughtful collections.</p>
+
+                <a href="products.html" class="dark-button">
+                    DISCOVER MORE →
+                </a>
+            </div>
+        </section>
+
+        <!-- OUR STORY -->
+        <section class="story section" id="story">
+            <span class="eyebrow">OUR PHILOSOPHY</span>
+
+            <h2>Luxury is not about more.<br>It is about choosing beautifully.</h2>
+
+            <p>LUMIVÉ brings together fashion, interiors and lifestyle essentials in one thoughtfully curated
+                destination. Every choice reflects elegance, quality and simplicity.</p>
+
+            <a href="products.html" class="text-link">
+                EXPLORE THE COLLECTION →
+            </a>
+        </section>
+
+        <!-- BENEFITS -->
+        <section class="benefits">
+
+            <div>
+                <span>◇</span>
+                <h3>Curated Collections</h3>
+                <p>Thoughtfully selected styles</p>
+            </div>
+
+            <div>
+                <span>♧</span>
+                <h3>Beautiful Living</h3>
+                <p>For every corner of life</p>
+            </div>
+
+            <div>
+                <span>✧</span>
+                <h3>Timeless Design</h3>
+                <p>Elegance beyond trends</p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div>
+            <a href="index.html" class="footer-logo">LUMIVÉ.</a>
+            <p>Luxury is not about more.<br>It is about choosing beautifully.</p>
+        </div>
+
+        <div>
+            <h3>EXPLORE</h3>
+            <a href="index.html">Home</a>
+            <a href="products.html">Shop All</a>
+            <a href="#story">Our Story</a>
+            <a href="my-orders.html">My Orders</a>
+        </div>
+
+        <div>
+            <h3>CATEGORIES</h3>
+            <a href="products.html?category=Clothing">Clothing</a>
+            <a href="products.html?category=Bags">Bags</a>
+            <a href="products.html?category=Shoes">Shoes</a>
+            <a href="products.html?category=Furniture">Furniture</a>
+        </div>
+
+        <div>
+            <h3>CONTACT</h3>
+            <p>hello@lumive.com</p>
+            <p>Instagram · Pinterest</p>
+        </div>
+
+        <div class="copyright">
+            © 2026 LUMIVÉ. ALL RIGHTS RESERVED.
+        </div>
+
+    </footer>
+
+    <!-- Existing Homepage Script -->
+    <script type="module" src="script.js"></script>
+
+    <!-- Firebase Logout -->
+    <script type="module" src="register/js/logout.js"></script>
+
+    <!-- Firebase Account Icon -->
+    <script type="module">
+        import { auth } from "./register/js/firebase-config.js";
+
+        import {
+            onAuthStateChanged
+        } from "https://www.gstatic.com/firebasejs/13.3.0/firebase-auth.js";
+
+        const accountIcon = document.getElementById("accountIcon");
+
+        onAuthStateChanged(auth, (user) => {
+
+            if (!accountIcon) return;
+
+            if (user) {
+                // User is logged in
+                accountIcon.href = "profile.html";
+                accountIcon.title = "My Profile";
+                accountIcon.setAttribute("aria-label", "My Profile");
+
+            } else {
+                // User is logged out
+                accountIcon.href = "register/login.html";
+                accountIcon.title = "Login or Register";
+                accountIcon.setAttribute("aria-label", "Login or Register");
+            }
+
+        });
+    </script>
+
+</body>
+</html>

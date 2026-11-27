@@ -1,0 +1,237 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: #f8f6f2;
+    color: #29251f;
+}
+
+/* Header */
+header {
+    background: #fff;
+    padding: 22px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #eee9e1;
+}
+
+.logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 34px;
+    letter-spacing: 5px;
+    font-weight: 600;
+}
+
+header a {
+    text-decoration: none;
+    color: #29251f;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+/* Main section */
+.container {
+    max-width: 850px;
+    margin: 65px auto;
+    padding: 20px;
+}
+
+.success {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.check {
+    width: 65px;
+    height: 65px;
+    border: 1px solid #a38b69;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 25px;
+    font-size: 30px;
+    color: #a38b69;
+}
+
+.success h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 46px;
+    font-weight: 500;
+    margin-bottom: 12px;
+}
+
+.success p {
+    font-size: 13px;
+    color: #777;
+    line-height: 1.8;
+}
+
+/* Order card */
+.order-card {
+    background: white;
+    padding: 35px;
+    border: 1px solid #eee9e1;
+    margin-bottom: 25px;
+}
+
+.order-card h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 27px;
+    font-weight: 500;
+    margin-bottom: 25px;
+}
+
+.order-number {
+    background: #f8f6f2;
+    padding: 18px;
+    margin-bottom: 25px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+}
+
+.details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    margin-bottom: 30px;
+}
+
+.details h3 {
+    font-size: 11px;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+.details p {
+    font-size: 12px;
+    color: #777;
+    line-height: 1.9;
+}
+
+/* Product */
+.product {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 0;
+    border-top: 1px solid #eee9e1;
+    border-bottom: 1px solid #eee9e1;
+}
+
+.product img {
+    width: 85px;
+    height: 100px;
+    object-fit: cover;
+    background: #eee;
+}
+
+.product-info {
+    flex: 1;
+}
+
+.product-info h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 21px;
+    font-weight: 500;
+}
+
+.product-info p {
+    font-size: 11px;
+    color: #888;
+    margin-top: 7px;
+}
+
+.price {
+    font-size: 13px;
+}
+
+/* Total */
+.total {
+    padding-top: 25px;
+}
+
+.total div {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    font-size: 12px;
+    color: #777;
+}
+
+.total .grand {
+    border-top: 1px solid #eee9e1;
+    padding-top: 18px;
+    color: #29251f;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+/* Button */
+.buttons {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 16px 35px;
+    background: #29251f;
+    color: white;
+    text-decoration: none;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin: 5px;
+    cursor: pointer;
+    border: none;
+    font-family: inherit;
+}
+
+.btn:hover {
+    background: #a38b69;
+}
+
+.secondary {
+    background: transparent;
+    color: #29251f;
+    border: 1px solid #29251f;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    font-size: 10px;
+    color: #888;
+    letter-spacing: 2px;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+
+    .container {
+        margin: 30px auto;
+    }
+
+    .success h1 {
+        font-size: 36px;
+    }
+
+    .order-card {
+        padding: 20px;
+    }
+
+    .details {
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        padding: 18px 5%;
+    }
+}

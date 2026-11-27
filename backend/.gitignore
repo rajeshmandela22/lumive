@@ -1,0 +1,15 @@
+# Environment variables and secrets
+.env
+.env.*
+.env.example
+
+# Firebase private key
+serviceAccountKey.json
+
+# Dependencies
+node_modules/
+backend/node_modules/
+Frontend/node_modules/
+
+# Logs
+*.log

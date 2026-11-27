@@ -1,0 +1,321 @@
+
+/* =========================================
+   LUMIVÉ - MAIN STYLESHEET
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #252525;
+    --secondary: #b08d57;
+    --background: #faf9f6;
+    --white: #ffffff;
+    --text: #333333;
+    --muted: #777777;
+    --border: #dddddd;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+/* =========================================
+   NAVIGATION
+========================================= */
+
+header {
+    width: 100%;
+    background: var(--white);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    position: relative;
+    z-index: 10;
+}
+
+nav {
+    max-width: 1250px;
+    min-height: 75px;
+    margin: auto;
+    padding: 15px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.logo {
+    color: var(--primary);
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: var(--text);
+    text-decoration: none;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--secondary);
+}
+
+.nav-auth {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+#welcomeUser {
+    font-size: 14px;
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+button,
+.btn {
+    display: inline-block;
+    padding: 12px 24px;
+    background: var(--primary);
+    color: var(--white);
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+button:hover,
+.btn:hover {
+    background: var(--secondary);
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* =========================================
+   HOMEPAGE HERO
+========================================= */
+
+.hero {
+    min-height: 450px;
+    padding: 80px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: #eee9df;
+}
+
+.hero h1 {
+    font-size: 46px;
+    margin-bottom: 18px;
+    color: var(--primary);
+}
+
+.hero p {
+    font-size: 17px;
+    color: var(--muted);
+    margin-bottom: 25px;
+}
+
+/* =========================================
+   AUTHENTICATION PAGES
+========================================= */
+
+.auth-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 15px;
+}
+
+.auth-box {
+    width: 100%;
+    max-width: 430px;
+    padding: 40px 35px;
+    background: var(--white);
+    border-radius: 10px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+    text-align: center;
+}
+
+.auth-box .logo {
+    display: block;
+    margin-bottom: 25px;
+}
+
+.auth-box h2 {
+    font-size: 25px;
+    margin-bottom: 10px;
+    color: var(--primary);
+}
+
+.auth-box > p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 22px;
+}
+
+/* =========================================
+   FORM
+========================================= */
+
+.form-group {
+    margin-bottom: 18px;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    outline: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.form-group input:focus {
+    border-color: var(--secondary);
+    box-shadow: 0 0 0 2px rgba(176, 141, 87, 0.12);
+}
+
+.auth-box form button {
+    width: 100%;
+    margin-top: 8px;
+}
+
+/* =========================================
+   AUTH LINKS
+========================================= */
+
+.auth-box a {
+    color: var(--secondary);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.auth-box a:hover {
+    text-decoration: underline;
+}
+
+.auth-box form + p {
+    margin-top: 22px;
+}
+
+/* =========================================
+   MESSAGE
+========================================= */
+
+#message {
+    margin-top: 15px;
+    font-size: 13px;
+    color: #d32f2f;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+footer {
+    padding: 22px 15px;
+    text-align: center;
+    background: var(--primary);
+    color: var(--white);
+    font-size: 13px;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 768px) {
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 15px;
+    }
+
+    .nav-links {
+        gap: 15px;
+    }
+
+    .nav-auth {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .auth-box {
+        padding: 30px 20px;
+    }
+
+    .auth-box .logo {
+        font-size: 24px;
+    }
+
+    .auth-box h2 {
+        font-size: 22px;
+    }
+
+    .hero h1 {
+        font-size: 27px;
+    }
+}
+
+.forgot-password {
+    text-align: right;
+    margin-top: -8px;
+    margin-bottom: 18px;
+}
+
+.forgot-password a {
+    color: #b08d57;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.forgot-password a:hover {
+    text-decoration: underline;
+}

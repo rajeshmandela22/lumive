@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Account | LUMIVÉ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="announcement">COMPLIMENTARY SHIPPING ON ORDERS ABOVE ₹2,999</div>
+
+<header class="header">
+    <a class="logo" href="../index.html">LUMIVÉ</a>
+    <nav>
+        <a href="../index.html">Home</a>
+        <a href="../products.html">Shop</a>
+        <a href="../products.html?category=Clothing">Clothing</a>
+        <a href="../products.html?category=Furniture">Living</a>
+        <a href="cart.html">Shopping Bag</a>
+        <a class="active" href="profile.html">My Account</a>
+    </nav>
+    <div class="header-icons">
+        <a href="../products.html" title="Search">⌕</a>
+        <a href="../products.html" title="Wishlist">♡</a>
+        <a href="profile.html" title="My Account" aria-label="Account">👤</a>
+        <a href="cart.html" title="Shopping Bag" class="cart-icon-link" aria-label="Shopping Bag">
+            <span>👜</span>
+            <span class="cart-badge" id="cartCountBadge">0</span>
+        </a>
+    </div>
+</header>
+
+<section class="profile-banner">
+    <div class="profile-banner-inner">
+        <div class="profile-user-summary">
+            <div class="profile-avatar" id="profileAvatar">EV</div>
+            <div class="profile-user-info">
+                <span class="eyebrow">EXCLUSIVE CLIENT PROFILE</span>
+                <h1 id="bannerUserName">Eleanor Vance</h1>
+                <p id="bannerUserEmail">eleanor.vance@lumive.com</p>
+                <span class="member-badge">LUMIVÉ PRIVILÈGE MEMBER</span>
+            </div>
+        </div>
+
+        <div class="profile-stats-row">
+            <div class="profile-stat-pill">
+                <span id="statOrderCount">2</span>
+                <label>Orders Placed</label>
+            </div>
+            <div class="profile-stat-pill">
+                <span id="statBagCount">0</span>
+                <label>Bag Items</label>
+            </div>
+            <div class="profile-stat-pill">
+                <span>Tier I</span>
+                <label>Privilège Level</label>
+            </div>
+        </div>
+    </div>
+</section>
+
+<main class="profile-layout">
+
+    <!-- SIDEBAR NAVIGATION TABS -->
+    <aside class="profile-nav">
+        <button type="button" class="profile-nav-btn active" onclick="switchProfileTab('personalTab', this)">
+            <span class="icon">👤</span>
+            <span>Personal Details</span>
+        </button>
+        <button type="button" class="profile-nav-btn" onclick="switchProfileTab('addressesTab', this)">
+            <span class="icon">📍</span>
+            <span>Saved Addresses</span>
+        </button>
+        <button type="button" class="profile-nav-btn" id="ordersNavBtn" onclick="switchProfileTab('ordersTab', this)">
+            <span class="icon">📦</span>
+            <span>Order History</span>
+        </button>
+        <button type="button" class="profile-nav-btn" onclick="switchProfileTab('securityTab', this)">
+            <span class="icon">🔒</span>
+            <span>Account & Security</span>
+        </button>
+    </aside>
+
+    <!-- TAB CONTENTS -->
+    <div class="profile-content">
+
+        <!-- TAB 1: PERSONAL DETAILS (EDITABLE) -->
+        <section class="profile-tab-card" id="personalTab">
+            <h2>Personal Information</h2>
+            <p class="tab-subtitle">Update your personal client profile details and contact information.</p>
+
+            <form id="profileDetailsForm" onsubmit="handleSaveProfile(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="profFirstName">First Name</label>
+                        <input type="text" id="profFirstName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="profLastName">Last Name</label>
+                        <input type="text" id="profLastName" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="profEmail">Email Address</label>
+                        <input type="email" id="profEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="profPhone">Phone Number</label>
+                        <input type="tel" id="profPhone" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="profDob">Date of Birth</label>
+                        <input type="date" id="profDob">
+                    </div>
+                    <div class="form-group">
+                        <label for="profGender">Gender Identity</label>
+                        <select id="profGender">
+                            <option value="Female">Female</option>
+                            <option value="Male">Male</option>
+                            <option value="Non-Binary">Non-Binary</option>
+                            <option value="Prefer not to say">Prefer not to say</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div style="margin-top:10px;">
+                    <button type="submit" class="dark-button" style="padding:14px 28px; letter-spacing:1.5px;">
+                        SAVE CHANGES
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- TAB 2: SAVED ADDRESSES -->
+        <section class="profile-tab-card" id="addressesTab" style="display:none;">
+            <h2>Delivery & Billing Addresses</h2>
+            <p class="tab-subtitle">Manage default addresses for seamless, expedited luxury checkout.</p>
+
+            <form id="profileAddressForm" onsubmit="handleSaveAddresses(event)">
+                <div class="address-grid">
+                    <div class="address-card">
+                        <span class="address-tag">DEFAULT SHIPPING ADDRESS</span>
+                        <h3>Shipping Address</h3>
+                        <div class="form-group">
+                            <label for="addrShipping">Street Address</label>
+                            <input type="text" id="addrShipping" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="addrCity">City</label>
+                                <input type="text" id="addrCity" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="addrPostal">PIN Code</label>
+                                <input type="text" id="addrPostal" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="addrState">State</label>
+                            <input type="text" id="addrState" required>
+                        </div>
+                    </div>
+
+                    <div class="address-card">
+                        <span class="address-tag">BILLING ADDRESS</span>
+                        <h3>Billing Address</h3>
+                        <div class="form-group">
+                            <label for="addrBilling">Billing Address</label>
+                            <input type="text" id="addrBilling" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="addrBillingCity">City</label>
+                                <input type="text" id="addrBillingCity" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="addrBillingPostal">PIN Code</label>
+                                <input type="text" id="addrBillingPostal" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="addrBillingState">State</label>
+                            <input type="text" id="addrBillingState" required>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="dark-button" style="padding:14px 28px; letter-spacing:1.5px;">
+                    SAVE ADDRESSES
+                </button>
+            </form>
+        </section>
+
+        <!-- TAB 3: ORDER HISTORY -->
+        <section class="profile-tab-card" id="ordersTab" style="display:none;">
+            <h2>Order History</h2>
+            <p class="tab-subtitle">View your past bespoke purchases, track live shipments, and review order receipts.</p>
+
+            <div id="ordersContainer">
+                <!-- Orders will be dynamically injected here -->
+            </div>
+        </section>
+
+        <!-- TAB 4: SECURITY & SETTINGS -->
+        <section class="profile-tab-card" id="securityTab" style="display:none;">
+            <h2>Account Security & Preferences</h2>
+            <p class="tab-subtitle">Manage your password, communications, and demo settings.</p>
+
+            <form onsubmit="handlePasswordUpdate(event)" style="margin-bottom:32px;">
+                <h3 style="font-family:'Cormorant Garamond',serif; font-size:22px; margin-bottom:14px;">Change Password</h3>
+                <div class="form-group">
+                    <label for="currPassword">Current Password</label>
+                    <input type="password" id="currPassword" placeholder="••••••••••••">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="newPassword">New Password</label>
+                        <input type="password" id="newPassword" placeholder="••••••••••••">
+                    </div>
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm New Password</label>
+                        <input type="password" id="confirmPassword" placeholder="••••••••••••">
+                    </div>
+                </div>
+                <button type="submit" class="dark-button" style="padding:12px 22px; font-size:10px;">UPDATE PASSWORD</button>
+            </form>
+
+            <div style="border-top:1px solid var(--line); padding-top:24px; margin-top:24px;">
+                <h3 style="font-family:'Cormorant Garamond',serif; font-size:22px; margin-bottom:12px;">Demo State Management</h3>
+                <p style="color:var(--muted); font-size:12px; margin-bottom:16px;">
+                    Reset your saved profile and demo order history back to default sample records for a clean test state.
+                </p>
+                <button type="button" class="outline-button" onclick="handleResetDemoData()" style="padding:11px 20px;">
+                    RESET DEMO DATA TO DEFAULT
+                </button>
+            </div>
+        </section>
+
+    </div>
+
+</main>
+
+<!-- TRACKING MODAL -->
+<div class="demo-modal-overlay" id="trackingModal">
+    <div class="demo-modal">
+        <button class="demo-modal-close" onclick="closeTrackingModal()">×</button>
+        <span class="eyebrow">SHIPMENT LOGISTICS</span>
+        <h2>Track Order <span id="trackModalOrderId" style="color:var(--brown);"></span></h2>
+        <p class="modal-sub">Courier: <b>LUMIVÉ Concierge Express (Bluedart Luxury)</b></p>
+
+        <div class="tracking-timeline" id="trackingTimelineSteps">
+            <!-- Timeline steps injected dynamically -->
+        </div>
+
+        <div style="margin-top:25px; text-align:right;">
+            <button type="button" class="dark-button" onclick="closeTrackingModal()">CLOSE</button>
+        </div>
+    </div>
+</div>
+
+<!-- RECEIPT MODAL -->
+<div class="demo-modal-overlay" id="receiptModal">
+    <div class="demo-modal">
+        <button class="demo-modal-close" onclick="closeReceiptModal()">×</button>
+        <span class="eyebrow">OFFICIAL RECEIPT</span>
+        <h2>Order Invoice</h2>
+        <p class="modal-sub" id="receiptSubTitle"></p>
+
+        <div id="receiptContent" style="background:var(--white); border:1px solid var(--line); padding:20px; font-size:12px; margin-bottom:20px;">
+            <!-- Receipt items injected dynamically -->
+        </div>
+
+        <div style="display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+            <button type="button" class="outline-button" onclick="window.print()">PRINT RECEIPT</button>
+            <button type="button" class="dark-button" onclick="closeReceiptModal()">DONE</button>
+        </div>
+    </div>
+</div>
+
+<!-- TOAST NOTIFICATION -->
+<div class="toast-notification" id="profileToast">
+    Profile details updated successfully.
+</div>
+
+<footer class="footer">
+    <div>
+        <a href="../index.html" class="footer-logo">LUMIVÉ.</a>
+        <p>Luxury is not about more.<br>It is about choosing beautifully.</p>
+    </div>
+    <div>
+        <h3>EXPLORE</h3>
+        <a href="../index.html">Home</a>
+        <a href="../products.html">Shop All</a>
+        <a href="cart.html">Shopping Bag</a>
+        <a href="profile.html">My Account</a>
+        <a href="../index.html#story">Our Story</a>
+    </div>
+    <div>
+        <h3>CATEGORIES</h3>
+        <a href="../products.html?category=Clothing">Clothing</a>
+        <a href="../products.html?category=Bags">Bags</a>
+        <a href="../products.html?category=Shoes">Shoes</a>
+        <a href="../products.html?category=Furniture">Furniture</a>
+    </div>
+    <div>
+        <h3>CONTACT</h3>
+        <p>hello@lumive.com</p>
+        <p>Instagram · Pinterest</p>
+    </div>
+    <div class="copyright">© 2026 LUMIVÉ. ALL RIGHTS RESERVED.</div>
+</footer>
+
+
+<script type="module" src="profile.js"></script>
+</body>
+</html>
