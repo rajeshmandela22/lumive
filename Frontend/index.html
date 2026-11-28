@@ -36,9 +36,29 @@
         <div class="header-icons">
 
             <!-- Search -->
-            <a href="products.html" aria-label="Search products" title="Search">
+            <a href="#" id="homeSearchToggle"
+               aria-label="Open search"
+               title="Search">
                 ⌕
             </a>
+
+            <!-- Homepage Search Form -->
+            <form id="homeSearchForm"
+                  style="display:none; align-items:center; gap:6px;">
+
+                <input
+                    type="search"
+                    id="homeSearchInput"
+                    placeholder="Search products..."
+                    aria-label="Search products"
+                    style="width:150px; padding:8px; border:1px solid #9a8069; border-radius:4px;"
+                >
+
+                <button type="submit"
+                        style="padding:8px 12px; cursor:pointer;">
+                    Search
+                </button>
+            </form>
 
             <!-- Wishlist -->
             <a href="wishlist.html" aria-label="Wishlist" title="Wishlist">
@@ -46,27 +66,27 @@
             </a>
 
             <!-- Cart -->
-<a href="cart/cart.html"
-   aria-label="Shopping cart"
-   title="Cart">
+            <a href="cart/cart.html"
+               aria-label="Shopping cart"
+               title="Cart">
 
-    <svg xmlns="http://www.w3.org/2000/svg"
-         width="25"
-         height="25"
-         viewBox="0 0 24 24"
-         fill="none"
-         stroke="currentColor"
-         stroke-width="1.8"
-         stroke-linecap="round"
-         stroke-linejoin="round">
+                <svg xmlns="http://www.w3.org/2000/svg"
+                     width="25"
+                     height="25"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8"
+                     stroke-linecap="round"
+                     stroke-linejoin="round">
 
-        <circle cx="9" cy="21" r="1"></circle>
-        <circle cx="19" cy="21" r="1"></circle>
-        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    <circle cx="9" cy="21" r="1"></circle>
+                    <circle cx="19" cy="21" r="1"></circle>
+                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
 
-    </svg>
+                </svg>
 
-</a>
+            </a>
 
             <!-- User Account / Login / Profile -->
             <a href="register/login.html"
@@ -86,7 +106,6 @@
                      stroke-linejoin="round">
 
                     <circle cx="12" cy="8" r="4"></circle>
-
                     <path d="M5 21v-2a7 7 0 0 1 14 0v2"></path>
 
                 </svg>
@@ -310,13 +329,11 @@
             if (!accountIcon) return;
 
             if (user) {
-                // User is logged in
                 accountIcon.href = "profile.html";
                 accountIcon.title = "My Profile";
                 accountIcon.setAttribute("aria-label", "My Profile");
 
             } else {
-                // User is logged out
                 accountIcon.href = "register/login.html";
                 accountIcon.title = "Login or Register";
                 accountIcon.setAttribute("aria-label", "Login or Register");

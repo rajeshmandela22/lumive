@@ -293,7 +293,35 @@ window.updateCartBadge = async function() {
     }
 };
 
+// Existing Products page search
 search?.addEventListener("input", renderProducts);
+
+// Homepage search icon: show the search field
+const homeSearchToggle = document.getElementById("homeSearchToggle");
+const homeSearchForm = document.getElementById("homeSearchForm");
+const homeSearchInput = document.getElementById("homeSearchInput");
+
+homeSearchToggle?.addEventListener("click", event => {
+    event.preventDefault();
+
+    if (homeSearchForm) {
+        homeSearchForm.style.display = "flex";
+        homeSearchInput?.focus();
+    }
+});
+
+// Homepage search form: navigate to Products page with search term
+homeSearchForm?.addEventListener("submit", event => {
+    event.preventDefault();
+
+    const query = homeSearchInput?.value.trim() || "";
+
+    if (query) {
+        window.location.href = `products.html?search=${encodeURIComponent(query)}`;
+    } else {
+        homeSearchInput?.focus();
+    }
+});
 
 document.querySelectorAll(
     'input[name="category"], input[name="price"], #inStock, #sortProducts'
@@ -315,11 +343,21 @@ onAuthStateChanged(auth, async user => {
     }
 });
 
+// Read category from URL
 const urlCategory = new URLSearchParams(window.location.search).get("category");
+
 if (urlCategory) {
     const categoryInput = [...document.querySelectorAll('input[name="category"]')]
         .find(input => input.value.toLowerCase() === urlCategory.toLowerCase());
+
     if (categoryInput) categoryInput.checked = true;
+}
+
+// Read search term from URL and put it in Products page search box
+const urlSearch = new URLSearchParams(window.location.search).get("search");
+
+if (search && urlSearch) {
+    search.value = urlSearch;
 }
 
 loadProducts();
